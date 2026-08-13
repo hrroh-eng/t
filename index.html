@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>신나는 구구단 나라 🌟</title>
+  <!-- 귀여운 폰트 로드: Jua -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 헤더 영역 -->
+    <header class="app-header">
+      <h1 class="app-title">🌟 신나는 구구단 나라 🌟</h1>
+      <nav class="app-nav">
+        <button id="btn-study-tab" class="nav-tab active" onclick="switchMode('study')">📚 공부방</button>
+        <button id="btn-quiz-tab" class="nav-tab" onclick="switchMode('quiz')">🎮 퀴즈놀이</button>
+      </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="app-content">
+      <!-- 1. 구구단 공부방 -->
+      <section id="study-mode" class="mode-section active">
+        <div class="dan-selector">
+          <p class="selector-title">공부할 단을 선택하세요! 👇</p>
+          <div class="dan-buttons" id="dan-buttons-container">
+            <!-- 2단 ~ 9단 버튼이 JS로 생성됨 -->
+          </div>
+        </div>
+
+        <div class="study-card-container">
+          <h2 class="current-dan-title" id="current-dan-title">2단 공부하기 📖</h2>
+          <div class="cards-grid" id="cards-grid">
+            <!-- 2 * 1 ~ 2 * 9 카드가 생성됨 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 구구단 퀴즈놀이 -->
+      <section id="quiz-mode" class="mode-section">
+        <!-- 퀴즈 시작 대기 화면 -->
+        <div id="quiz-intro" class="quiz-step active">
+          <div class="intro-box">
+            <span class="quiz-icon">🎮</span>
+            <h2>구구단 박사에 도전해보세요!</h2>
+            <p>총 10개의 문제가 무작위로 출제됩니다.<br>별 10개를 모두 모아볼까요?</p>
+            <button class="start-btn" onclick="startQuiz()">도전하기! 🚀</button>
+          </div>
+        </div>
+
+        <!-- 퀴즈 진행 중 화면 -->
+        <div id="quiz-play" class="quiz-step">
+          <div class="quiz-header">
+            <div class="progress-info">
+              <span id="quiz-progress-text">문제 1/10</span>
+              <div class="progress-bar-bg">
+                <div id="quiz-progress-bar" class="progress-bar-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+            <div class="score-info">
+              <span class="star-icon">⭐️</span>
+              <span id="quiz-score">0</span>
+            </div>
+          </div>
+
+          <div class="quiz-body">
+            <div class="quiz-question" id="quiz-question">
+              <!-- 문제: 5 x 6 = ? -->
+            </div>
+            <div class="quiz-options" id="quiz-options">
+              <!-- 4개의 객관식 보기 버튼 -->
+            </div>
+          </div>
+
+          <!-- 피드백 및 강아지 댄스 영역 (안정성을 위해 이모지 기반 댄스로 변경) -->
+          <div class="dancing-dogs-container" id="dancing-dogs-container">
+            <span class="dancing-dog dog-left">🐶</span>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <span class="dancing-dog dog-right">🐩</span>
+          </div>
+        </div>
+
+        <!-- 퀴즈 완료 결과 화면 -->
+        <div id="quiz-result" class="quiz-step">
+          <div class="result-box">
+            <div class="result-emoji" id="result-emoji">🎉</div>
+            <h2 id="result-title">참 잘했어요!</h2>
+            <p id="result-text">별 10개 중에 8개를 획득했습니다!</p>
+            
+            <!-- 점수 시각화 별점 -->
+            <div class="stars-display" id="stars-display"></div>
+
+            <button class="restart-btn" onclick="showQuizIntro()">다시 도전하기 🔄</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 푸터 영역 -->
+    <footer class="app-footer">
+      <p>© 2026 신나는 구구단 나라. 어린이 여러분을 응원합니다! 💪</p>
+    </footer>
+  </div>
+
+  <!-- 폭죽(콘페티) 효과 라이브러리 추가 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

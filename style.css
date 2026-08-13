@@ -1,0 +1,636 @@
+/* 구구단 앱 스타일시트 - 레인보우 테마 */
+
+/* 글로벌 변수 설정 (레인보우 파스텔톤 테마) */
+:root {
+  --font-family: 'Jua', sans-serif;
+  --bg-color: #f7f9fa;
+  --text-color: #2c3e50;
+  
+  /* 레인보우 파스텔 컬러 */
+  --rainbow-red: #ffadad;
+  --rainbow-orange: #ffd6a5;
+  --rainbow-yellow: #fdffb6;
+  --rainbow-green: #caffbf;
+  --rainbow-blue: #9bf6ff;
+  --rainbow-indigo: #a0c4ff;
+  --rainbow-purple: #bdb2ff;
+  --rainbow-pink: #ffc6ff;
+  
+  --correct-color: #2ecc71; /* 정답 초록 */
+  --wrong-color: #ff4757; /* 오답 빨강 */
+  --white: #ffffff;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  --border-radius: 20px;
+  --transition-speed: 0.3s;
+}
+
+/* 기본 여백 초기화 및 기본 스타일 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* 앱 전체 컨테이너 */
+.app-container {
+  background: var(--white);
+  width: 100%;
+  max-width: 600px;
+  min-height: 80vh;
+  border-radius: var(--border-radius);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* 헤더 영역 - 화사한 레인보우 그라데이션 */
+.app-header {
+  background: linear-gradient(90deg, 
+    var(--rainbow-red) 0%, 
+    var(--rainbow-orange) 15%, 
+    var(--rainbow-yellow) 30%, 
+    var(--rainbow-green) 45%, 
+    var(--rainbow-blue) 60%, 
+    var(--rainbow-indigo) 75%, 
+    var(--rainbow-purple) 90%, 
+    var(--rainbow-pink) 100%
+  );
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.2rem;
+  color: #333333;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.9);
+  margin-bottom: 15px;
+}
+
+/* 네비게이션 탭 */
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.nav-tab {
+  font-family: var(--font-family);
+  font-size: 1.2rem;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  background-color: var(--white);
+  color: #7f8c8d;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-speed) ease;
+}
+
+.nav-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nav-tab.active {
+  background-color: #2c3e50;
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+/* 메인 컨텐츠 영역 */
+.app-content {
+  flex: 1;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 모드 섹션 기본 숨김 및 활성화 */
+.mode-section {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mode-section.active {
+  display: flex;
+}
+
+/* --- 1. 공부방 모드 스타일 --- */
+.dan-selector {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.selector-title {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+
+.dan-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.dan-btn {
+  font-family: var(--font-family);
+  font-size: 1.2rem;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 레인보우 버튼 기본/활성화 색상 매핑 */
+.dan-btn:nth-child(1) { background-color: #fff0f0; }
+.dan-btn:nth-child(2) { background-color: #fff7eb; }
+.dan-btn:nth-child(3) { background-color: #fffff0; }
+.dan-btn:nth-child(4) { background-color: #f2fff0; }
+.dan-btn:nth-child(5) { background-color: #effeff; }
+.dan-btn:nth-child(6) { background-color: #f2f7ff; }
+.dan-btn:nth-child(7) { background-color: #f7f2ff; }
+.dan-btn:nth-child(8) { background-color: #fff2ff; }
+
+.dan-btn:nth-child(1).active { background-color: var(--rainbow-red); color: #4a1515; box-shadow: 0 4px 10px rgba(255, 173, 173, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(2).active { background-color: var(--rainbow-orange); color: #5a2e00; box-shadow: 0 4px 10px rgba(255, 214, 165, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(3).active { background-color: var(--rainbow-yellow); color: #5d5300; box-shadow: 0 4px 10px rgba(253, 255, 182, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(4).active { background-color: var(--rainbow-green); color: #0f4d15; box-shadow: 0 4px 10px rgba(202, 255, 191, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(5).active { background-color: var(--rainbow-blue); color: #08404a; box-shadow: 0 4px 10px rgba(155, 246, 255, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(6).active { background-color: var(--rainbow-indigo); color: #05265e; box-shadow: 0 4px 10px rgba(160, 196, 255, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(7).active { background-color: var(--rainbow-purple); color: #3b095e; box-shadow: 0 4px 10px rgba(189, 178, 255, 0.5); transform: scale(1.05); }
+.dan-btn:nth-child(8).active { background-color: var(--rainbow-pink); color: #5a0e5a; box-shadow: 0 4px 10px rgba(255, 198, 255, 0.5); transform: scale(1.05); }
+
+.dan-btn:hover {
+  transform: translateY(-2px);
+}
+
+.study-card-container {
+  flex: 1;
+  margin-top: 10px;
+}
+
+.current-dan-title {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  text-align: center;
+  padding: 8px 20px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+/* 각 단의 타이틀 배경색 */
+.dan-2 .current-dan-title { background-color: #fff0f0; border: 2px solid var(--rainbow-red); }
+.dan-3 .current-dan-title { background-color: #fff7eb; border: 2px solid var(--rainbow-orange); }
+.dan-4 .current-dan-title { background-color: #fffff0; border: 2px solid var(--rainbow-yellow); }
+.dan-5 .current-dan-title { background-color: #f2fff0; border: 2px solid var(--rainbow-green); }
+.dan-6 .current-dan-title { background-color: #effeff; border: 2px solid var(--rainbow-blue); }
+.dan-7 .current-dan-title { background-color: #f2f7ff; border: 2px solid var(--rainbow-indigo); }
+.dan-8 .current-dan-title { background-color: #f7f2ff; border: 2px solid var(--rainbow-purple); }
+.dan-9 .current-dan-title { background-color: #fff2ff; border: 2px solid var(--rainbow-pink); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* 공부 카드 디자인 */
+.study-card {
+  perspective: 1000px;
+  height: 120px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.study-card.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--card-shadow);
+  padding: 10px;
+  border: 3px solid #dfe6e9;
+  transition: border-color var(--transition-speed);
+}
+
+.card-front {
+  background-color: var(--white);
+  color: #2d3436;
+}
+
+.card-front .expression {
+  font-size: 1.6rem;
+  margin-bottom: 5px;
+}
+
+.card-front .hint {
+  font-size: 0.8rem;
+  color: #b2bec3;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  font-weight: bold;
+}
+
+.card-back .answer-text {
+  font-size: 2rem;
+}
+
+/* 공부 카드 단별 레인보우 테마 */
+.dan-2 .card-front { border-color: var(--rainbow-red); background-color: #fff0f0; }
+.dan-2 .card-back { border-color: var(--rainbow-red); background-color: var(--rainbow-red); color: #4a1515; }
+
+.dan-3 .card-front { border-color: var(--rainbow-orange); background-color: #fff7eb; }
+.dan-3 .card-back { border-color: var(--rainbow-orange); background-color: var(--rainbow-orange); color: #5a2e00; }
+
+.dan-4 .card-front { border-color: var(--rainbow-yellow); background-color: #fffff0; }
+.dan-4 .card-back { border-color: var(--rainbow-yellow); background-color: var(--rainbow-yellow); color: #5d5300; }
+
+.dan-5 .card-front { border-color: var(--rainbow-green); background-color: #f2fff0; }
+.dan-5 .card-back { border-color: var(--rainbow-green); background-color: var(--rainbow-green); color: #0f4d15; }
+
+.dan-6 .card-front { border-color: var(--rainbow-blue); background-color: #effeff; }
+.dan-6 .card-back { border-color: var(--rainbow-blue); background-color: var(--rainbow-blue); color: #08404a; }
+
+.dan-7 .card-front { border-color: var(--rainbow-indigo); background-color: #f2f7ff; }
+.dan-7 .card-back { border-color: var(--rainbow-indigo); background-color: var(--rainbow-indigo); color: #05265e; }
+
+.dan-8 .card-front { border-color: var(--rainbow-purple); background-color: #f7f2ff; }
+.dan-8 .card-back { border-color: var(--rainbow-purple); background-color: var(--rainbow-purple); color: #3b095e; }
+
+.dan-9 .card-front { border-color: var(--rainbow-pink); background-color: #fff2ff; }
+.dan-9 .card-back { border-color: var(--rainbow-pink); background-color: var(--rainbow-pink); color: #5a0e5a; }
+
+
+/* --- 2. 퀴즈 모드 스타일 --- */
+.quiz-step {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+}
+
+.quiz-step.active {
+  display: flex;
+}
+
+/* 퀴즈 대기화면 */
+.intro-box {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.quiz-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+.intro-box h2 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.intro-box p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.start-btn, .restart-btn {
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  padding: 15px 40px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+  transition: all 0.2s ease;
+}
+
+.start-btn:hover, .restart-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.5);
+  filter: brightness(1.05);
+}
+
+/* 퀴즈 게임 헤더 */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  max-width: 70%;
+}
+
+#quiz-progress-text {
+  font-size: 1rem;
+  color: #7f8c8d;
+}
+
+.progress-bar-bg {
+  background-color: #dfe6e9;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background-color: #a0c4ff; /* 퀴즈 진행바 하늘색 */
+  height: 100%;
+  border-radius: 6px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.score-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1.4rem;
+  background-color: var(--white);
+  padding: 5px 15px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 퀴즈 질문 박스 */
+.quiz-question {
+  font-size: 3rem;
+  text-align: center;
+  color: #2c3e50;
+  margin: 30px 0;
+  padding: 20px;
+  background-color: #fff9db;
+  border-radius: 20px;
+  border: 4px dashed var(--rainbow-orange);
+}
+
+/* 객관식 보기 */
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.option-btn {
+  font-family: var(--font-family);
+  font-size: 1.6rem;
+  padding: 20px;
+  border: none;
+  border-radius: 15px;
+  background-color: var(--white);
+  color: #2c3e50;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  border: 3px solid #dfe6e9;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  border-color: #2c3e50;
+}
+
+/* 정답/오답 클릭 시의 스타일 */
+.option-btn.correct {
+  background-color: var(--correct-color) !important;
+  color: var(--white) !important;
+  border-color: var(--correct-color) !important;
+}
+
+.option-btn.wrong {
+  background-color: var(--wrong-color) !important;
+  color: var(--white) !important;
+  border-color: var(--wrong-color) !important;
+}
+
+/* 피드백 및 강아지 댄스 영역 (이모지 기반) */
+.dancing-dogs-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 80px;
+  margin-top: 20px;
+}
+
+.dancing-dog {
+  font-size: 3.5rem; /* 이모지 크기를 크게 설정 */
+  display: none; /* 기본 숨김 */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 정답 시 강아지 보이기 및 개별 댄스 애니메이션 적용 */
+.dancing-dogs-container.show-dogs .dancing-dog {
+  display: inline-block;
+}
+
+.dancing-dogs-container.show-dogs .dog-left {
+  animation: dog-dance-left 0.4s infinite alternate ease-in-out;
+}
+
+.dancing-dogs-container.show-dogs .dog-right {
+  animation: dog-dance-right 0.4s infinite alternate ease-in-out;
+  animation-delay: 0.1s; /* 살짝 엇박자로 움직여 생동감 부여 */
+}
+
+.quiz-feedback {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.quiz-feedback.correct-text {
+  color: #27ae60;
+  animation: pop 0.4s ease;
+}
+
+.quiz-feedback.wrong-text {
+  color: var(--wrong-color);
+  animation: shake 0.4s ease;
+}
+
+/* 왼쪽 강아지 댄스: 위아래 점프 + 회전 + 크기 확대 */
+@keyframes dog-dance-left {
+  0% { transform: translateY(0) rotate(-15deg) scale(0.9); }
+  100% { transform: translateY(-15px) rotate(15deg) scale(1.1); }
+}
+
+/* 오른쪽 강아지 댄스: 반대 방향으로 점프 + 회전 + 크기 확대 */
+@keyframes dog-dance-right {
+  0% { transform: translateY(0) rotate(15deg) scale(0.9); }
+  100% { transform: translateY(-15px) rotate(-15deg) scale(1.1); }
+}
+
+/* 퀴즈 결과 화면 */
+.result-box {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.result-emoji {
+  font-size: 4.5rem;
+  margin-bottom: 15px;
+}
+
+#result-title {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+#result-text {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  margin-bottom: 20px;
+}
+
+.stars-display {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+.star {
+  display: inline-block;
+  animation: pop 0.5s ease forwards;
+  opacity: 0;
+}
+
+/* 푸터 영역 */
+.app-footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.85rem;
+  color: #95a5a6;
+  border-top: 1px solid #f1f2f6;
+  background-color: #fafbfc;
+}
+
+/* --- 애니메이션 정의 --- */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake-effect {
+  animation: shake 0.4s ease;
+}
+
+/* 반응형 미디어 쿼리 */
+@media (max-width: 500px) {
+  body {
+    padding: 10px;
+  }
+  
+  .app-container {
+    min-height: calc(100vh - 20px);
+  }
+
+  .app-title {
+    font-size: 1.8rem;
+  }
+
+  .nav-tab {
+    padding: 8px 18px;
+    font-size: 1.05rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .study-card {
+    height: 100px;
+  }
+
+  .card-front .expression {
+    font-size: 1.35rem;
+  }
+
+  .quiz-question {
+    font-size: 2.3rem;
+    margin: 20px 0;
+  }
+
+  .option-btn {
+    font-size: 1.3rem;
+    padding: 15px;
+  }
+}
